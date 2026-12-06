@@ -1,7 +1,7 @@
 {
   "_nota": "Configuración del sitio. Para monetizar: rellena 'titular' y 'adsensePub' y pon 'monetizar' a true. Ver LANZAMIENTO.md.",
   "siteUrl": "https://calculadoras-hogar.netlify.app",
-  "searchConsole": "",
+  "searchConsole": "fe8UPeDZR9Ilot_rN8AN5VoCoS8UaZiyfq1TrtEeErI",
   "monetizar": false,
   "adsensePub": "",
   "titular": {
