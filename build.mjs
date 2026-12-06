@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync, cpSync, rmSync, readdirSync, readFileSync, ex
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
 import { avisoLegal, privacidad, cookies } from "./src/lib/legales.mjs";
+import { cargarGuias, publicadas, hoyMadrid, fechaLarga } from "./src/lib/guias.mjs";
 
 const require = createRequire(import.meta.url);
 const Calculos = require("./src/assets/js/calculos.js");
@@ -45,17 +46,44 @@ export const CALCULADORAS = [
   { grupo: "Energía", ruta: "/placas-solares/", nombre: "Calculadora de placas solares", corto: "Placas solares", icono: "sol", texto: "Cuántos paneles necesitas para tu consumo, cuánto tejado ocupan y cuánto ahorrarías." }
 ];
 
+/* Guías: solo las de fecha <= hoy (Madrid). PREVISUALIZAR=1 muestra también las programadas. */
+const HOY_MADRID = process.env.FECHA_PUBLICACION || hoyMadrid();
+const PREVISUALIZAR = process.env.PREVISUALIZAR === "1";
+const TODAS_GUIAS = cargarGuias("src/guias", CALCULADORAS.map((c) => c.ruta));
+const GUIAS = publicadas(TODAS_GUIAS, HOY_MADRID, PREVISUALIZAR);
+/* Una guía solo puede enlazar guías de su misma fecha o anteriores: si no, el enlace
+   estaría roto hasta que la otra se publique. */
+for (const g of TODAS_GUIAS) {
+  for (const [, slug] of g.html.matchAll(/href="\/guias\/([a-z0-9-]+)\/"/g)) {
+    const destino = TODAS_GUIAS.find((o) => o.slug === slug);
+    if (!destino) throw new Error(`${g.archivo}: enlaza a una guía que no existe (/guias/${slug}/)`);
+    if (destino.fecha > g.fecha) throw new Error(`${g.archivo}: enlaza a /guias/${slug}/, que se publica más tarde (${destino.fecha})`);
+  }
+}
+const calcDe = (ruta) => CALCULADORAS.find((c) => c.ruta === ruta);
+
+function tarjetaGuia(g) {
+  const c = calcDe(g.calculadora);
+  return `
+    <a class="tarjeta tarjeta-guia aparece" href="${g.ruta}">
+      <span class="meta-guia">${c.grupo} · ${fechaLarga(g.fecha)}</span>
+      <h3>${g.h1}</h3>
+      <p>${g.descripcion}</p>
+      <span class="ir">Leer guía →</span>
+    </a>`;
+}
+
 const LEGALES = [
   { ruta: "/aviso-legal/", nombre: "Aviso legal" },
   { ruta: "/privacidad/", nombre: "Política de privacidad" },
   { ruta: "/cookies/", nombre: "Política de cookies" }
 ];
 
-function layout({ ruta, titulo, descripcion, cuerpo, jsonld = [], conCalculos = false, indexar = true }) {
+function layout({ ruta, titulo, descripcion, cuerpo, jsonld = [], conCalculos = false, indexar = true, tipoOg = "website" }) {
   const url = BASE + ruta;
   const nav = CALCULADORAS.map((c) =>
     `<a href="${c.ruta}"${c.ruta === ruta ? ' aria-current="page"' : ""}>${c.corto}</a>`
-  ).join("");
+  ).join("") + (GUIAS.length ? `<a href="/guias/"${ruta.startsWith("/guias/") ? ' aria-current="page"' : ""}>Guías</a>` : "");
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
   return `<!doctype html>
 <html lang="es">
@@ -65,7 +93,7 @@ function layout({ ruta, titulo, descripcion, cuerpo, jsonld = [], conCalculos = 
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descripcion)}">
 ${indexar ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${tipoOg}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="${MARCA}">
 <meta property="og:title" content="${esc(titulo)}">
@@ -100,6 +128,7 @@ ${cuerpo}
     </div>
     <nav aria-label="Pie">
       ${CALCULADORAS.map((c) => `<a href="${c.ruta}">${c.nombre}</a>`).join("\n      ")}
+      ${GUIAS.length ? '<a href="/guias/">Guías</a>' : ""}
       <a href="/sobre/">Sobre la web</a>
       ${MONETIZAR ? LEGALES.map((l) => `<a href="${l.ruta}">${l.nombre}</a>`).join("\n      ") : ""}
     </nav>
@@ -192,6 +221,15 @@ paginas.push({
     <div class="rejilla">${tarjetas(null, "Energía")}</div>
   </div>
 </section>
+${GUIAS.length ? `
+<section class="seccion" style="padding-top:0">
+  <div class="contenedor">
+    <h2 class="aparece">Guías recientes</h2>
+    <p class="subtitulo aparece">Casos resueltos paso a paso con números reales. Publicamos una nueva cada día.</p>
+    <div class="rejilla">${GUIAS.slice(0, 3).map(tarjetaGuia).join("")}</div>
+    <p class="aparece" style="margin-top:20px"><a href="/guias/">Ver todas las guías →</a></p>
+  </div>
+</section>` : ""}
 
 <section class="seccion" style="padding-top:0">
   <div class="contenedor">
@@ -261,7 +299,96 @@ for (const archivo of readdirSync("src/calculadoras").filter((f) => f.endsWith("
         inLanguage: "es-ES", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }
       }
     ],
-    cuerpo: mod.cuerpo(s, { formato: Calculos.formato, tarjetas, ICONOS })
+    cuerpo: mod.cuerpo(s, { formato: Calculos.formato, tarjetas, ICONOS }) + relacionadasCalc(mod.ruta)
+  });
+}
+
+/* Guías relacionadas al pie de cada calculadora (refuerza el enlazado interno) */
+function relacionadasCalc(ruta) {
+  const lista = GUIAS.filter((g) => g.calculadora === ruta).slice(0, 6);
+  if (!lista.length) return "";
+  return `
+<section class="estrecho" style="padding-bottom:72px">
+  <h2 class="aparece">Guías sobre este cálculo</h2>
+  <ul class="lista-guias">
+    ${lista.map((g) => `<li><a href="${g.ruta}">${g.h1}</a></li>`).join("\n    ")}
+  </ul>
+</section>`;
+}
+
+/* Páginas de guía */
+function cajaCalculadora(c, posicion) {
+  return `<aside class="cta-calc${posicion === "final" ? " cta-final" : ""}">
+    <span class="icono">${ICONOS[c.icono]}</span>
+    <div><strong>${posicion === "final" ? "Haz tu propio cálculo" : "¿Quieres tu cifra exacta?"}</strong>
+    <span>${c.texto}</span></div>
+    <a class="boton boton-azul" href="${c.ruta}">Ir a la calculadora</a>
+  </aside>`;
+}
+
+for (const g of GUIAS) {
+  const c = calcDe(g.calculadora);
+  let html = g.html.replace(/<table>/g, '<div class="tabla-envoltorio"><table>').replace(/<\/table>/g, "</table></div>");
+  const caja = cajaCalculadora(c, "inicio");
+  html = html.includes("<h2") ? html.replace("<h2", caja + "\n<h2") : caja + html;
+  const otras = GUIAS.filter((o) => o.slug !== g.slug)
+    .sort((a, b) => (b.calculadora === g.calculadora) - (a.calculadora === g.calculadora) || b.fecha.localeCompare(a.fecha))
+    .slice(0, 3);
+  paginas.push({
+    ruta: g.ruta,
+    titulo: g.titulo,
+    descripcion: g.descripcion,
+    lastmod: g.fecha,
+    tipoOg: "article",
+    jsonld: [
+      {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: BASE + "/" },
+          { "@type": "ListItem", position: 2, name: "Guías", item: BASE + "/guias/" },
+          { "@type": "ListItem", position: 3, name: g.h1 }
+        ]
+      },
+      {
+        "@context": "https://schema.org", "@type": "Article", headline: g.h1, description: g.descripcion,
+        datePublished: g.fecha, dateModified: g.fecha, inLanguage: "es-ES", mainEntityOfPage: BASE + g.ruta,
+        image: BASE + "/og.png",
+        author: { "@type": "Organization", name: MARCA, url: BASE + "/sobre/" },
+        publisher: { "@type": "Organization", name: MARCA, url: BASE + "/" }
+      }
+    ],
+    cuerpo: `
+<div class="estrecho cabeza-pagina">
+  <div class="migas"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › ${c.grupo}</div>
+  <h1 class="entra">${g.h1}</h1>
+  <p class="meta-articulo entra entra-2">${fechaLarga(g.fecha)} · ${g.minutos} min de lectura</p>
+</div>
+<article class="estrecho guia articulo">
+${html}
+${cajaCalculadora(c, "final")}
+</article>
+${otras.length ? `<section class="contenedor" style="padding-bottom:72px">
+  <h2 class="aparece">Sigue leyendo</h2>
+  <div class="rejilla">${otras.map(tarjetaGuia).join("")}</div>
+</section>` : ""}`
+  });
+}
+
+if (GUIAS.length) {
+  paginas.push({
+    ruta: "/guias/",
+    titulo: `Guías para el hogar: casos resueltos paso a paso`,
+    descripcion: "Guías prácticas sobre pintura, suelos, azulejos, consumo eléctrico, climatización y placas solares, con ejemplos resueltos y números reales.",
+    jsonld: [migas("Guías")],
+    cuerpo: `
+<div class="contenedor cabeza-pagina">
+  <div class="migas"><a href="/">Inicio</a> › Guías</div>
+  <h1 class="entra">Guías para el hogar</h1>
+  <p class="entra entra-2">Casos resueltos paso a paso, con números reales y la calculadora a mano para que hagas el tuyo. Publicamos una guía nueva cada día.</p>
+</div>
+<section class="contenedor" style="padding:24px 0 72px">
+  <div class="rejilla">${GUIAS.map(tarjetaGuia).join("")}</div>
+</section>`
   });
 }
 
@@ -281,10 +408,13 @@ writeFileSync(join(DIST, "favicon.svg"), LOGO.replace('width="30" height="30" ',
 
 for (const p of paginas) escribir(p.ruta, layout(p));
 
-const urls = paginas.filter((p) => p.indexar !== false).map((p) => `  <url><loc>${BASE}${p.ruta}</loc><lastmod>${HOY}</lastmod></url>`);
+const urls = paginas.filter((p) => p.indexar !== false).map((p) => `  <url><loc>${BASE}${p.ruta}</loc><lastmod>${p.lastmod || HOY}</lastmod></url>`);
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 if (MONETIZAR) writeFileSync(join(DIST, "ads.txt"), `google.com, ${CONFIG.adsensePub}, DIRECT, f08c47fec0942fa0\n`);
 writeFileSync(join(DIST, "_headers"), `/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 
+const pendientes = TODAS_GUIAS.filter((g) => !GUIAS.includes(g));
 console.log(`Generadas ${paginas.length} páginas en ${DIST}/ para ${BASE}${MONETIZAR ? " · CON monetización" : " · sin anuncios"}`);
+console.log(`Guías: ${GUIAS.length} publicadas, ${pendientes.length} programadas (hoy en Madrid: ${HOY_MADRID}${PREVISUALIZAR ? ", PREVISUALIZACIÓN" : ""})` +
+  (pendientes.length ? ` · próxima: ${pendientes.sort((a, b) => a.fecha.localeCompare(b.fecha))[0].fecha}` : ""));

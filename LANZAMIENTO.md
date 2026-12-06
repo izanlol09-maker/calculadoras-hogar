@@ -1,14 +1,22 @@
 # Calculadoras Hogar — guía de lanzamiento y operación
 
-Estado: web terminada, probada y lista para publicar. 9 páginas: portada, 6 calculadoras con guía, "Sobre la web" y 404.
+Estado: web terminada y probada: portada, 6 calculadoras, sección de guías con una guía programada por día, "Sobre la web" y 404.
 Sin anuncios ni cookies hasta la fase de monetización.
 
-## 1. Publicar (lo hace el propietario, 1 minuto)
+## 1. Publicar con publicación diaria automática (recomendado)
 
-1. Descomprime `calculadoras-hogar-web.zip`.
-2. Abre https://app.netlify.com/projects/calculadoras-hogar/deploys
-3. Arrastra la carpeta `calculadoras-hogar-web` a la zona de subida del final de la página.
-4. Comprueba que https://calculadoras-hogar.netlify.app carga.
+Las guías solo aparecen cuando llega su fecha (hora de Madrid), así que Netlify tiene que regenerar la web cada día. Eso exige conectar el proyecto a un repositorio de GitHub:
+
+1. Crear un repositorio **público** `calculadoras-hogar` en GitHub y subir este proyecto (Claude puede subirlo si se le da acceso de escritura al repositorio).
+2. En Netlify: proyecto → Project configuration → Build & deploy → Link repository → GitHub → `calculadoras-hogar`. Netlify lee `netlify.toml`: ejecuta las pruebas, genera la web y publica `dist`.
+3. La acción `.github/workflows/publicar-guia-diaria.yml` se ejecuta cada mañana: si hay guía con la fecha de hoy, hace un commit y Netlify vuelve a generar la web con esa guía publicada. Avisa cuando quedan menos de 3 guías en cola.
+4. Cada semana se escriben las 7 guías siguientes (ver `CALENDARIO-EDITORIAL.md`) y se suben al repositorio con su fecha.
+
+Público en lugar de privado porque Netlify no publica automáticamente los commits de autores que no reconoce en repositorios privados, y el contenido de la web es público igualmente.
+
+## 1 bis. Publicación manual (sin GitHub)
+
+Arrastrar `calculadoras-hogar-web.zip` a https://app.netlify.com/projects/calculadoras-hogar/deploys publica la web tal como estaba el día en que se generó el zip: las guías con fecha posterior no aparecerán hasta que se suba un zip nuevo.
 
 El proyecto ya está configurado como público en producción (las versiones de prueba siguen privadas).
 
@@ -30,7 +38,8 @@ El proyecto ya está configurado como público en producción (las versiones de 
 
 ## 4. Fase de crecimiento (meses 2–6, sin anuncios)
 
-- 2 calculadoras nuevas al mes, con guía y ejemplo resuelto. Orden previsto:
+- 7 guías por semana, una al día, según `CALENDARIO-EDITORIAL.md`.
+- Además, calculadoras nuevas cuando las guías muestren demanda. Orden previsto:
   1. Papel pintado (rollos por habitación)
   2. Radiadores y calefacción (potencia por m²)
   3. Potencia eléctrica a contratar
@@ -63,3 +72,5 @@ Orden obligatorio:
 - Fórmulas: `src/assets/js/calculos.js` (las mismas en el navegador y en la generación).
 - Páginas de calculadora: `src/calculadoras/*.mjs`. Una calculadora nueva = un archivo nuevo aquí + su fórmula en `calculos.js` + su entrada en `CALCULADORAS` de `build.mjs`.
 - Textos legales: `src/lib/legales.mjs`.
+- Guías: `src/guias/AAAA-MM-DD-slug.md` con cabecera `titulo`, `descripcion`, `fecha`, `calculadora`. El generador valida longitudes, calculadora y enlaces (una guía no puede enlazar otra que se publique más tarde) y se detiene si algo falla.
+- `PREVISUALIZAR=1 node build.mjs` genera también las guías programadas, para revisarlas. `FECHA_PUBLICACION=2026-12-10 node build.mjs` simula otro día.

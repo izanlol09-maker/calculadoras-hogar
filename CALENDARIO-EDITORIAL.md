@@ -1,0 +1,61 @@
+# Calendario editorial — una guía al día
+
+Regla: cada guía resuelve UNA pregunta concreta con números reales, enlaza a su calculadora y solo enlaza guías ya publicadas (el generador lo comprueba).
+Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invierno).
+
+## Semana 1 (7–13 dic) — escritas
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 7 | Cuánto gasta un radiador eléctrico al mes | consumo |
+| mar 8 | Cuánta pintura necesito para pintar un piso entero | pintura |
+| mié 9 | Radiador, calefactor o bomba de calor: cuál gasta menos | aire |
+| jue 10 | Cuántas cajas de azulejos necesito para un baño | azulejos |
+| vie 11 | Cuánto rodapié necesito | suelo |
+| sáb 12 | Cuánto gasta un termo eléctrico al mes | consumo |
+| dom 13 | Placas solares en invierno: cuánto producen | placas |
+
+## Semana 2 (14–20 dic) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 14 | Cuánto gastan las luces de Navidad (LED frente a bombillas antiguas) | consumo |
+| mar 15 | Cuánto consume un horno eléctrico (y cuánto cuesta un asado) | consumo |
+| mié 16 | Qué aire acondicionado necesito para 20 m² | aire |
+| jue 17 | Cuánta pintura para el techo de una habitación | pintura |
+| vie 18 | Cuántos paquetes de laminado para 20 m² | suelo |
+| sáb 19 | Cuánto gasta una secadora al mes | consumo |
+| dom 20 | Cuántas placas solares necesita una casa de 4 personas | placas |
+
+## Semana 3 (21–27 dic) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 21 | Frigorías para un salón de 30 m² | aire |
+| mar 22 | Pintar sobre gotelé: cuánta pintura gasta | pintura |
+| mié 23 | Cuánto gasta un brasero eléctrico o una mesa camilla | consumo |
+| jue 24 | Cuántos azulejos para una cocina | azulejos |
+| vie 25 | Cuánto consume un frigorífico al mes | consumo |
+| sáb 26 | Suelo vinílico o laminado: cantidades y diferencias | suelo |
+| dom 27 | Bomba de calor: qué potencia necesito para calefacción | aire |
+
+## Semana 4 (28 dic – 3 ene) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 28 | Cuánto gasta un ordenador gaming al mes | consumo |
+| mar 29 | Cuánto ahorran las placas solares al año | placas |
+| mié 30 | Pintura de exterior: cuánta necesito para una fachada | pintura |
+| jue 31 | Cuánto gasta una placa de inducción | consumo |
+| vie 1 | Qué potencia de luz contratar en casa | consumo |
+| sáb 2 | Cuántas baldosas para una terraza | azulejos |
+| dom 3 | Tarima flotante en escaleras y pasillos: cómo calcular | suelo |
+
+## Cómo se escribe cada guía (resumen de la skill de redacción)
+
+1. Respuesta con la cifra en el primer párrafo.
+2. Fórmula a la vista y un ejemplo resuelto con las mismas funciones de `calculos.js`.
+3. Datos externos solo de páginas abiertas y citadas en "Fuentes"; nada inventado.
+4. Sin muletillas de texto generado (lista en la skill) ni rayas largas.
+5. Título ≤ 65 caracteres, descripción ≤ 160.
+6. `PREVISUALIZAR=1 node build.mjs` y revisión en móvil antes de dar la tanda por buena.

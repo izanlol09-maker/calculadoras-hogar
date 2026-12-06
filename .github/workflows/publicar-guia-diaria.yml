@@ -1,0 +1,51 @@
+# Publica la guía del día.
+# La web solo muestra las guías con fecha <= hoy (hora de Madrid), así que basta con
+# que Netlify regenere el sitio una vez al día. Esta acción lo provoca con un commit
+# solo los días en que hay una guía programada.
+name: Publicar la guía del día
+
+on:
+  schedule:
+    - cron: "5 5 * * *"   # 06:05 en Madrid en invierno, 07:05 en verano
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Hay guía programada para hoy?
+        id: hoy
+        run: |
+          HOY=$(TZ=Europe/Madrid date +%F)
+          echo "fecha=$HOY" >> "$GITHUB_OUTPUT"
+          if ls src/guias/"$HOY"-*.md >/dev/null 2>&1; then
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+            echo "Guía de hoy: $(ls src/guias/"$HOY"-*.md)"
+          else
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+            echo "Hoy ($HOY) no hay guía programada."
+          fi
+
+      - name: Avisar si la cola se está quedando vacía
+        run: |
+          HOY=$(TZ=Europe/Madrid date +%F)
+          PENDIENTES=$(ls src/guias/*.md | sed 's#.*/##' | cut -c1-10 | awk -v h="$HOY" '$0 > h' | wc -l)
+          echo "Guías programadas después de hoy: $PENDIENTES"
+          if [ "$PENDIENTES" -lt 3 ]; then
+            echo "::warning::Quedan $PENDIENTES guías programadas. Hay que escribir la próxima tanda."
+          fi
+
+      - name: Disparar la publicación en Netlify
+        if: steps.hoy.outputs.hay == 'si'
+        run: |
+          echo "${{ steps.hoy.outputs.fecha }}" > publicacion.txt
+          git config user.name "Publicador de guías"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publicacion.txt
+          git commit -m "Publica la guía del ${{ steps.hoy.outputs.fecha }}"
+          git push
