@@ -29,6 +29,8 @@ El proyecto ya está configurado como público en producción (las versiones de 
 
 ## 3. Google Search Console (el mismo día de publicar)
 
+Hecho el 6/12/2026: propiedad "Prefijo de URL" https://calculadoras-hogar.netlify.app/ en la cuenta izanlol09@gmail.com, verificada por etiqueta HTML (código en `searchConsole` de `sitio.config.json`; no quitarlo o se pierde la verificación) y `sitemap.xml` enviado y leído correctamente. Si se compra un dominio propio, hay que añadir una propiedad nueva para él.
+
 1. Entra en https://search.google.com/search-console con la cuenta de Google del proyecto.
 2. Añade la propiedad "Prefijo de URL" con la dirección de la web.
 3. Verificación por "Etiqueta HTML": copia solo el código del atributo `content` y pégalo en `searchConsole` de `sitio.config.json`; regenera y vuelve a subir.
