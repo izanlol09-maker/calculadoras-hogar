@@ -15,16 +15,16 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | sáb 12 | Cuánto gasta un termo eléctrico al mes | consumo |
 | dom 13 | Placas solares en invierno: cuánto producen | placas |
 
-## Semana 2 (14–20 dic) — por escribir
+## Semana 2 (14–20 dic) — escritas
 
 | Fecha | Guía | Calculadora |
 |---|---|---|
-| lun 14 | Cuánto gastan las luces de Navidad (LED frente a bombillas antiguas) | consumo |
-| mar 15 | Cuánto consume un horno eléctrico (y cuánto cuesta un asado) | consumo |
+| lun 14 | Cuánto gastan las luces de Navidad: LED o bombillas antiguas | consumo |
+| mar 15 | Cuánto consume un horno eléctrico (y cuánto cuesta al año) | consumo |
 | mié 16 | Qué aire acondicionado necesito para 20 m² | aire |
 | jue 17 | Cuánta pintura para el techo de una habitación | pintura |
 | vie 18 | Cuántos paquetes de laminado para 20 m² | suelo |
-| sáb 19 | Cuánto gasta una secadora al mes | consumo |
+| sáb 19 | Cuánto gasta una secadora al mes: bomba de calor o condensación | consumo |
 | dom 20 | Cuántas placas solares necesita una casa de 4 personas | placas |
 
 ## Semana 3 (21–27 dic) — por escribir
