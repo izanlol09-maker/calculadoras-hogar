@@ -6,7 +6,11 @@ name: Publicar la guía del día
 
 on:
   schedule:
+    # GitHub puede retrasar las ejecuciones programadas varias horas: tres intentos al día.
+    # Si la guía de hoy ya está publicada, los siguientes no hacen nada.
     - cron: "5 5 * * *"   # 06:05 en Madrid en invierno, 07:05 en verano
+    - cron: "5 9 * * *"
+    - cron: "5 13 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -23,7 +27,10 @@ jobs:
         run: |
           HOY=$(TZ=Europe/Madrid date +%F)
           echo "fecha=$HOY" >> "$GITHUB_OUTPUT"
-          if ls src/guias/"$HOY"-*.md >/dev/null 2>&1; then
+          if [ "$(cat publicacion.txt 2>/dev/null)" = "$HOY" ]; then
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+            echo "La guía de hoy ($HOY) ya está publicada."
+          elif ls src/guias/"$HOY"-*.md >/dev/null 2>&1; then
             echo "hay=si" >> "$GITHUB_OUTPUT"
             echo "Guía de hoy: $(ls src/guias/"$HOY"-*.md)"
           else
