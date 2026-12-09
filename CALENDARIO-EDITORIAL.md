@@ -27,7 +27,7 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | sáb 19 | Cuánto gasta una secadora al mes: bomba de calor o condensación | consumo |
 | dom 20 | Cuántas placas solares necesita una casa de 4 personas | placas |
 
-## Semana 3 (21–27 dic) — por escribir
+## Semana 3 (21–27 dic) — escritas
 
 | Fecha | Guía | Calculadora |
 |---|---|---|
@@ -50,6 +50,18 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | vie 1 | Qué potencia de luz contratar en casa | consumo |
 | sáb 2 | Cuántas baldosas para una terraza | azulejos |
 | dom 3 | Tarima flotante en escaleras y pasillos: cómo calcular | suelo |
+
+## Semana 5 (4–10 ene) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 4 | Cuánto gasta una manta eléctrica | consumo |
+| mar 5 | Cuántos m² pinta un bote de 15 litros | pintura |
+| mié 6 | Qué aire acondicionado para un dormitorio de 12 m² | aire |
+| jue 7 | Cuántas placas solares para 300 kWh al mes | placas |
+| vie 8 | Cuánto gasta un deshumidificador | consumo |
+| sáb 9 | Cuántos azulejos para una ducha de obra | azulejos |
+| dom 10 | Cuánto laminado para un piso de 70 m² | suelo |
 
 ## Cómo se escribe cada guía (resumen de la skill de redacción)
 
