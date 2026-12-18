@@ -39,17 +39,17 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | sáb 26 | Suelo vinílico o laminado: cantidades y diferencias | suelo |
 | dom 27 | Bomba de calor: qué potencia necesito para calefacción | aire |
 
-## Semana 4 (28 dic – 3 ene) — por escribir
+## Semana 4 (28 dic – 3 ene) — escritas
 
 | Fecha | Guía | Calculadora |
 |---|---|---|
 | lun 28 | Cuánto gasta un ordenador gaming al mes | consumo |
 | mar 29 | Cuánto ahorran las placas solares al año | placas |
-| mié 30 | Pintura de exterior: cuánta necesito para una fachada | pintura |
-| jue 31 | Cuánto gasta una placa de inducción | consumo |
-| vie 1 | Qué potencia de luz contratar en casa | consumo |
+| mié 30 | Cuánta pintura para una fachada | pintura |
+| jue 31 | Cuánto gasta una placa de inducción (Nochevieja) | consumo |
+| vie 1 | Qué potencia de luz contratar (revisar si se aprueban los peajes de 2027) | consumo |
 | sáb 2 | Cuántas baldosas para una terraza | azulejos |
-| dom 3 | Tarima flotante en escaleras y pasillos: cómo calcular | suelo |
+| dom 3 | Tarima flotante en pasillos y escaleras | suelo |
 
 ## Semana 5 (4–10 ene) — por escribir
 
