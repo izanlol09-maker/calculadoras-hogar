@@ -51,7 +51,7 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | sáb 2 | Cuántas baldosas para una terraza | azulejos |
 | dom 3 | Tarima flotante en pasillos y escaleras | suelo |
 
-## Semana 5 (4–10 ene) — por escribir
+## Semana 5 (4–10 ene) — escritas
 
 | Fecha | Guía | Calculadora |
 |---|---|---|
@@ -62,6 +62,30 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | vie 8 | Cuánto gasta un deshumidificador | consumo |
 | sáb 9 | Cuántos azulejos para una ducha de obra | azulejos |
 | dom 10 | Cuánto laminado para un piso de 70 m² | suelo |
+
+## Semana 6 (11–17 ene) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 11 | Cuánto gasta un calefactor de aire | consumo |
+| mar 12 | Pintura antimoho para un baño: cuánta comprar | pintura |
+| mié 13 | Cuánto gasta una bomba de calor en invierno al mes | aire |
+| jue 14 | Azulejos de 60 × 120: cuántas cajas y cuánto desperdicio | azulejos |
+| vie 15 | Cuánto gasta una lavadora por lavado | consumo |
+| sáb 16 | Cuántas placas solares para un aire acondicionado | placas |
+| dom 17 | Laminado sobre suelo radiante: qué tener en cuenta | suelo |
+
+## Semana 7 (18–24 ene) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 18 | Cuánto gasta un lavavajillas | consumo |
+| mar 19 | Cuánta pintura para un dormitorio de 12 m² | pintura |
+| mié 20 | Aire acondicionado portátil o split: cuánto gasta cada uno | aire |
+| jue 21 | Cuántas placas solares para una casa con coche eléctrico | placas |
+| vie 22 | Cuánto gasta una vitrocerámica | consumo |
+| sáb 23 | Cuántas cajas de baldosas para un salón de 25 m² | azulejos |
+| dom 24 | Cuántos rollos de base aislante para el laminado | suelo |
 
 ## Cómo se escribe cada guía (resumen de la skill de redacción)
 
