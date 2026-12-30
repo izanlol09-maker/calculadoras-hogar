@@ -63,7 +63,7 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | sáb 9 | Cuántos azulejos para una ducha de obra | azulejos |
 | dom 10 | Cuánto laminado para un piso de 70 m² | suelo |
 
-## Semana 6 (11–17 ene) — por escribir
+## Semana 6 (11–17 ene) — escritas
 
 | Fecha | Guía | Calculadora |
 |---|---|---|
@@ -86,6 +86,20 @@ Las de temporada van primero (diciembre: calefacción, Navidad, consumo en invie
 | vie 22 | Cuánto gasta una vitrocerámica | consumo |
 | sáb 23 | Cuántas cajas de baldosas para un salón de 25 m² | azulejos |
 | dom 24 | Cuántos rollos de base aislante para el laminado | suelo |
+
+## Semana 8 (25–31 ene) — por escribir
+
+| Fecha | Guía | Calculadora |
+|---|---|---|
+| lun 25 | Cuánto gasta una freidora de aire | consumo |
+| mar 26 | Cuánta pintura para una cocina (y qué tipo) | pintura |
+| mié 27 | Un split para dos habitaciones: cuántas frigorías | aire |
+| jue 28 | Rodapié cerámico: cuántas piezas y cómo cortarlo | azulejos |
+| vie 29 | Cuánto gasta un microondas | consumo |
+| sáb 30 | Placas solares con batería: cuántos kWh de batería | placas |
+| dom 31 | Cuánto laminado para una habitación de 12 m² | suelo |
+
+Candidatas a calculadora nueva vistas al planificar: termo eléctrico (litros por personas) y radiadores (potencia por m²), ya en la lista de LANZAMIENTO.md.
 
 ## Cómo se escribe cada guía (resumen de la skill de redacción)
 
